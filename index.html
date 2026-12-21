@@ -22,6 +22,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
 
@@ -38,10 +39,12 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span>Lojas TopMix</span><small>Papelaria</small></div>
+    <img class="logo" src="logo-topmix.png" alt="Lojas Top Mix">
     <button class="back" id="back" type="button">← Trocar série</button>
-    <h1 id="title">Lista de material escolar</h1>
-    <p id="sub">Escolha a escola e a série. Você ajusta o que precisa e manda o pedido pelo WhatsApp.</p>
+    <h1 id="title">Lista escolar <em>pronta</em> em 1 minuto</h1>
+    <p id="sub">Escolha a escola e a série, confira os itens e já receba o valor.</p>
+    <div class="passos" id="passos"><span><b>1</b>Escola</span><span><b>2</b>Confira</span><span><b>3</b>WhatsApp</span></div>
+    <div class="busca" id="buscaBox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Qual a escola do seu filho?" autocomplete="off"></div>
   </div>
 </header>
 
@@ -78,7 +81,7 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 .env .er{color:#c0392b;font-weight:700}
 </style>
 <main class="wrap home" id="home">
-  <p class="tabs-tit" id="tabsTit">1. Toque na escola</p>
+  <p class="tabs-tit" id="tabsTit">Escolas cadastradas</p>
   <div class="tabs" id="tabs" role="tablist" aria-label="Escolas"></div>
   <div class="school"><b id="escNome"></b><span id="escAno"></span></div>
   <div class="series" id="series"></div>
@@ -224,13 +227,13 @@ function open(i) {
   cur = i; const L = D.listas[i];
   S = { itens: L.itens.map((x) => ({ ...x, on: !FORA.includes(x.c), n: x.q, cores: null })), extras: [], pick: { tipo: null, grp: null, cap: 0, open: false } };
   for (const it of S.itens) if (it.p === SOFTP && /cores?/i.test(it.d)) { const c = {}; CORES.forEach((k, j) => c[k] = Math.floor(it.q / 4) + (j < it.q % 4 ? 1 : 0)); it.cores = c; }
-  $('#title').textContent = L.serie; $('#sub').textContent = L.escola + ' · lista ' + L.ano; ESCOLA = L.escola;
+  $('#passos').style.display='none'; $('#buscaBox').style.display='none'; $('#title').textContent = L.serie; $('#sub').textContent = L.escola + ' · lista ' + L.ano; ESCOLA = L.escola;
   $('#home').style.display = 'none'; $('#list').style.display = 'block'; $('#bar').style.display = 'block'; $('#back').style.display = 'inline-block';
   render(); window.scrollTo(0, 0);
 }
 function home() {
-  cur = -1; $('#title').textContent = 'Lista de material escolar';
-  $('#sub').textContent = 'Escolha a escola e a série. Você ajusta o que precisa e manda o pedido pelo WhatsApp.';
+  cur = -1; $('#title').innerHTML = 'Lista escolar <em>pronta</em> em 1 minuto'; $('#passos').style.display=''; $('#buscaBox').style.display='';
+  $('#sub').textContent = 'Escolha a escola e a série, confira os itens e já receba o valor.';
   $('#home').style.display = 'block'; $('#list').style.display = 'none'; $('#bar').style.display = 'none'; $('#back').style.display = 'none';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
@@ -368,9 +371,38 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
+document.getElementById('busca').addEventListener('input',(e)=>{const q=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();document.querySelectorAll('#tabs .tab').forEach(b=>{b.style.display=b.dataset.e.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)?'':'none'})});
 fetch('listas.json').then((r) => r.json()).then((d) => { D = d; seriesHome(); route(); carregarPrecos(); })
   .catch(() => { $('#series').textContent = 'Não foi possível carregar as listas. Recarregue a página.'; });
 }
 </script>
+<style>
+.top{background:radial-gradient(120% 90% at 100% 0%,#2b4fd6 0%,rgba(43,79,214,0) 60%),linear-gradient(160deg,#0f1b3d,#15275e);color:#fff;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:#ffc52e;opacity:.16}
+.top .wrap{padding-top:18px;padding-bottom:22px;position:relative;z-index:1}
+.top .logo{position:absolute;right:16px;top:16px;width:84px;height:84px;border-radius:20px;background:#fff;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.top h1{margin-top:4px!important;padding-right:96px}
+.brand span{display:inline-flex;align-items:center;gap:8px}
+.brand span::before{content:"";width:28px;height:28px;border-radius:9px;background:#ffc52e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f1b3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2'/%3E%3Cpath d='M8 8h6'/%3E%3C/svg%3E") center/18px no-repeat}
+.brand small{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-size:12px;opacity:1}
+.top h1{font-size:clamp(30px,8.5vw,44px);margin-top:20px;letter-spacing:-.5px}
+.top h1 em{font-style:normal;color:#ffc52e}
+.top p{font-weight:600;font-size:16px;opacity:.85;margin-top:8px}
+.passos{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.passos span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 11px 6px 6px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.passos b{width:20px;height:20px;border-radius:50%;background:#ffc52e;color:#0f1b3d;display:grid;place-items:center;font-size:12px}
+.busca{margin-top:18px;position:relative}
+.busca input{width:100%;min-height:54px;border:0;border-radius:16px;padding:0 16px 0 46px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#16181d;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.busca svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#5d6068}
+.home{padding-top:22px}
+.tabs-tit{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.tab{border:0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(15,27,61,.08);border-radius:20px;position:relative;transition:transform .15s}
+.tab:active{transform:scale(.97)}
+.tab::after{content:"→";position:absolute;right:14px;top:14px;font-weight:900;color:var(--mute)}
+.tab .ini{border-radius:16px;width:52px;height:52px}
+.tab[aria-selected=true]{box-shadow:0 0 0 2.5px #1f4fbf,0 6px 18px rgba(31,79,191,.2)}
+.serie{border:0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(15,27,61,.08);border-radius:16px}
+.back{background:#ffc52e;color:#0f1b3d}
+</style>
 </body>
 </html>
