@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista escolar Lojas TopMix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: balcão de papelaria amigável, claro e rápido para pais no celular
+   IDEA: a lista impressa da escola virando um carrinho que se marca à mão
+   PICTURE: as capas reais dos cadernos, grandes, como na prateleira
+   COLOUR and TYPE: branco, tinta quase preta, amarelo-lápis como campo, azul-caderno de apoio, verde só no WhatsApp; Nunito
+   LAYOUT: uma coluna de até 640px, barra de total fixa embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#f1f1ee);--mute:light-dark(#5d6068,#a7aab2);--line:light-dark(#e6e4dc,#2a2d33);--card:light-dark(#ffffff,#1a1d22);--soft:light-dark(#f6f4ee,#1e2126);--sun:#ffc52e;--sunInk:#3d2c00;--blue:light-dark(#1f5bd8,#7aa4ff);--wa:#128c4a;--warn:light-dark(#a24a00,#ffb36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:var(--sunInk)}
+.top .wrap{padding-top:20px;padding-bottom:26px}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.02em}
+.brand small{font-weight:700;opacity:.8}
+.top h1{font-size:clamp(30px,8vw,44px);font-weight:900;margin-top:18px}
+.top p{margin:6px 0 0;font-weight:600;font-size:17px}
+.back{display:none;margin-top:16px;background:#16181d;color:#ffc52e;border:0;border-radius:12px;padding:0 20px;font-weight:900;font-size:17px;min-height:48px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.back:hover{background:#000}
+.sample{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>Lojas TopMix</span><small>Papelaria</small></div>
+    <button class="back" id="back" type="button">← Trocar série</button>
+    <h1 id="title">Lista de material escolar</h1>
+    <p id="sub">Escolha a escola e a série. Você ajusta o que precisa e manda o pedido pelo WhatsApp.</p>
+  </div>
+</header>
+
+<style>
+.home{padding:22px 0 40px}
+.school{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.school b{font-size:20px;font-weight:900}
+.school span{color:var(--mute);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tabs-tit{font-size:15px;font-weight:900;margin:0 0 10px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font:inherit;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:128px;cursor:pointer}
+.tab:hover{border-color:var(--ink)}
+.tab .ini{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:19px;font-weight:900;color:#fff;letter-spacing:.5px}
+.tab b{font-size:16px;line-height:1.25;font-weight:900}
+.tab small{font-size:13px;color:var(--mute);margin-top:auto}
+.tab[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.tab[aria-selected=true] small{color:var(--ink);font-weight:800}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.serie{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;text-align:left;min-height:76px;display:flex;flex-direction:column;justify-content:space-between}
+.serie b{font-size:17px;font-weight:800;line-height:1.2}
+.serie span{font-size:13px;color:var(--mute)}
+.serie:hover{border-color:var(--ink)}
+.howto{margin-top:22px;background:var(--soft);border-radius:14px;padding:16px;font-size:15px}
+.howto ol{margin:8px 0 0;padding-left:20px}
+</style>
+<style>
+.env{margin-top:22px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.env h2{font-size:20px;font-weight:900}
+.env label{display:block;font-size:14px;font-weight:800;margin:12px 0 4px}
+.env input[type=text],.env input[type=tel]{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.env input[type=file]{width:100%;font-size:15px;padding:10px 0}
+.env .btn{width:100%;margin-top:14px}
+.env .ok{color:var(--wa);font-weight:800}
+.env .er{color:#c0392b;font-weight:700}
+</style>
+<main class="wrap home" id="home">
+  <p class="tabs-tit" id="tabsTit">1. Toque na escola</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Escolas"></div>
+  <div class="school"><b id="escNome"></b><span id="escAno"></span></div>
+  <div class="series" id="series"></div>
+  <div class="howto"><b>Como funciona</b>
+    <ol><li>Escolha a série do seu filho.</li><li>Desmarque o que já tem em casa e ajuste as quantidades.</li><li>Escolha as cores e capas dos cadernos.</li><li>Envie o pedido pelo WhatsApp. A loja confirma e separa.</li></ol>
+  </div>
+  <section class="env" id="envio" aria-labelledby="envtit">
+  <h2 id="envtit">Não achou a sua escola?</h2>
+  <p class="note" style="font-size:15px">Mande a foto da lista que a gente monta o orçamento e te chama no WhatsApp.</p>
+  <form id="envform">
+    <label for="e_esc">Escola</label><input id="e_esc" type="text" maxlength="80" autocomplete="off" required>
+    <label for="e_ser">Série</label><input id="e_ser" type="text" maxlength="60" placeholder="1º ano" required>
+    <label for="e_tel">Seu WhatsApp</label><input id="e_tel" type="tel" maxlength="20" placeholder="(21) 99999-9999" required>
+    <label for="e_arq">Foto ou PDF da lista</label><input id="e_arq" type="file" accept="image/*,application/pdf" required>
+    <button class="btn main" type="submit" id="e_btn">Enviar lista</button>
+    <p id="e_msg" role="status" style="margin:10px 0 0"></p>
+  </form>
+</section>
+</main>
+
+
+
+<style>
+.list{display:none;padding:14px 0 150px}
+.cat{margin:22px 0 8px;font-size:14px;font-weight:900;color:var(--mute);text-transform:none}
+.item{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.item.off{opacity:.5}
+.row{display:flex;gap:12px;align-items:flex-start}
+.chk{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--mute);background:var(--card);display:grid;place-items:center;padding:0;margin-top:2px}
+.chk.on{background:var(--ink);border-color:var(--ink)}
+.chk svg{width:16px;height:16px;stroke:var(--bg)}
+.name{flex:1}
+.name b{display:block;font-weight:800;font-size:16px;line-height:1.25}
+.off .name b{text-decoration:line-through}
+.name small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.price{font-weight:800;white-space:nowrap;font-size:15px}
+.price small.falta{display:block;font-size:11px;color:var(--warn);font-weight:800;text-align:right}
+.price.tbd{color:var(--mute);font-weight:700;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;margin:10px 0 0 42px;flex-wrap:wrap}
+.step{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);font-size:20px;font-weight:800;padding:0}
+.qty output{min-width:26px;text-align:center;font-weight:900;font-size:18px}
+.pede{font-size:13px;color:var(--mute)}
+.pede.dif{color:var(--warn);font-weight:800}
+.colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0 42px}
+.color{background:var(--soft);border-radius:10px;padding:6px;text-align:center}
+.color img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.color span{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.color .mini{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.color .mini button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0;font-weight:900}
+.thumb{width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.nao{margin-top:18px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.add{width:100%;margin-top:16px;min-height:52px;border:2px dashed var(--blue);color:var(--blue);background:transparent;border-radius:14px;font-weight:900;font-size:16px}
+</style>
+<main class="wrap list" id="list"></main>
+
+<style>
+.picker{display:none;margin-top:12px;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.picker h3{font-size:18px;font-weight:900}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.grp{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:5px;text-align:left}
+.grp img,.cap img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:var(--line)}
+.grp b{display:block;font-size:13px;font-weight:800;margin-top:4px;line-height:1.2}
+.grp span{font-size:12px;color:var(--mute)}
+.caps{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0}
+.cap{flex:0 0 42%;scroll-snap-align:start;border:2px solid var(--line);border-radius:10px;padding:5px;background:var(--soft)}
+.cap.on{border-color:var(--blue)}
+.cap small{display:block;font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
+.pickfoot{display:flex;gap:8px;margin-top:6px}
+.btn{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;padding:0 16px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:none;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;flex-direction:column;gap:8px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sum span{color:var(--mute);font-size:14px}
+.sum b{font-size:24px;font-weight:900;white-space:nowrap}
+.acts{display:flex;gap:8px}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--wa);color:#fff;font-weight:900;font-size:16px;text-decoration:none}
+.copy{min-height:52px}
+.toast{font-size:13px;color:var(--wa);text-align:center;min-height:0}
+</style>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="sum"><span id="count"></span><b id="total"></b></div>
+  <div class="acts">
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4L3 21z"/></svg>Enviar no WhatsApp</a>
+    <button class="btn copy" id="copy" type="button">Copiar</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div></div>
+
+<script>
+{
+const WHATS = '5521995365550'; // número da loja com DDI e DDD, ex.: '5521999999999'. Vazio = o pai escolhe o contato.
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const CATS = ['Caderno', 'Escrita', 'Arte', 'Papel/EVA', 'Pastas', 'Diversos', 'Livros'];
+const FORA = ['Higiene/pessoal', 'Não vende'];
+const SOFTP = 'Caderno brochura grande 96 fls capa dura';
+const CORES = ['Azul', 'Vermelho', 'Amarelo', 'Verde'];
+let D = null, cur = -1, S = null;
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+const API = 'https://script.google.com/macros/s/AKfycbya_nBJP7EsBiNDAIJuDdDeMlQ7fNf7hrF65cJ1f706mEzeZEGU5AoDg_dM1tc0DEcNMQ/exec';
+let PRECOS = {}, PRECOS_HORA = '';
+function srv(fn, ...args) {
+  return fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ fn, args }) })
+    .then((r) => r.json(), () => { throw 'Sem conexão. Verifique a internet e tente de novo.'; })
+    .then((j) => { if (j.ok) return j.data; throw j.erro || 'Erro'; });
+}
+const precoDe = (p) => { const x = PRECOS[p]; return x && typeof x.pv === 'number' && x.pv > 0 ? x.pv : null; };
+const emFalta = (p) => { const x = PRECOS[p]; return !!(x && x.disp === false); };
+function carregarPrecos() {
+  srv('listaPrecos').then((r) => { PRECOS = (r && r.precos) || {}; PRECOS_HORA = (r && r.hora) || ''; if (cur >= 0) { const y = window.scrollY; render(); window.scrollTo(0, y); } })
+    .catch(() => {});
+}
+
+let ESCOLA = null;
+function escolas() { const v = []; for (const l of D.listas) if (!v.includes(l.escola)) v.push(l.escola); return v.sort((a, b) => a.localeCompare(b, 'pt')); }
+const CORES_ESC = ['#1f5bd8', '#d6336c', '#2b8a3e', '#e8590c', '#7048e8', '#0b7285', '#c92a2a', '#5c940d'];
+const iniciais = (e) => { const w = e.split(/\s+/).filter((x) => !/^(centro|educacional|col[eé]gio|escola|instituto|de|da|do|das|dos|e)$/i.test(x)); return ((w[0] || e)[0] + (w[1] ? w[1][0] : '')).toUpperCase(); };
+function seriesHome() {
+  const E = escolas(); if (E.length === 1) ESCOLA = E[0]; if (!E.includes(ESCOLA)) ESCOLA = null;
+  const varias = E.length > 1;
+  $('#tabs').style.display = varias ? 'grid' : 'none'; $('#tabsTit').style.display = varias ? 'block' : 'none';
+  $('#tabs').innerHTML = E.map((e, k) => { const n = D.listas.filter((l) => l.escola === e).length;
+    return `<button class="tab" type="button" role="tab" aria-selected="${e === ESCOLA}" data-e="${esc(e)}"><span class="ini" style="background:${CORES_ESC[k % CORES_ESC.length]}" aria-hidden="true">${esc(iniciais(e))}</span><b>${esc(e)}</b><small>${n} ${n === 1 ? 'série' : 'séries'}</small></button>`; }).join('');
+  $('.school').style.display = ESCOLA ? 'flex' : 'none'; $('#series').style.display = ESCOLA ? 'grid' : 'none';
+  if (!ESCOLA) return;
+  const anos = [...new Set(D.listas.filter((l) => l.escola === ESCOLA).map((l) => l.ano))];
+  $('#escNome').textContent = ESCOLA; $('#escAno').textContent = 'listas ' + anos.join(', ');
+  $('#series').innerHTML = D.listas.map((l, i) => l.escola !== ESCOLA ? '' :
+    `<button class="serie" type="button" data-i="${i}"><b>${esc(l.serie)}</b><span>${l.itens.filter((x) => !FORA.includes(x.c)).length} itens</span></button>`).join('');
+}
+
+function open(i) {
+  cur = i; const L = D.listas[i];
+  S = { itens: L.itens.map((x) => ({ ...x, on: !FORA.includes(x.c), n: x.q, cores: null })), extras: [], pick: { tipo: null, grp: null, cap: 0, open: false } };
+  for (const it of S.itens) if (it.p === SOFTP && /cores?/i.test(it.d)) { const c = {}; CORES.forEach((k, j) => c[k] = Math.floor(it.q / 4) + (j < it.q % 4 ? 1 : 0)); it.cores = c; }
+  $('#title').textContent = L.serie; $('#sub').textContent = L.escola + ' · lista ' + L.ano; ESCOLA = L.escola;
+  $('#home').style.display = 'none'; $('#list').style.display = 'block'; $('#bar').style.display = 'block'; $('#back').style.display = 'inline-block';
+  render(); window.scrollTo(0, 0);
+}
+function home() {
+  cur = -1; $('#title').textContent = 'Lista de material escolar';
+  $('#sub').textContent = 'Escolha a escola e a série. Você ajusta o que precisa e manda o pedido pelo WhatsApp.';
+  $('#home').style.display = 'block'; $('#list').style.display = 'none'; $('#bar').style.display = 'none'; $('#back').style.display = 'none';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+function itemHTML(it, k) {
+  const pr = precoDe(it.p); const dif = it.n !== it.q;
+  let h = `<div class="item${it.on ? '' : ' off'}"><div class="row">
+    <button class="chk${it.on ? ' on' : ''}" type="button" data-act="tog" data-k="${k}" aria-label="${it.on ? 'Desmarcar' : 'Marcar'} ${esc(it.p)}" aria-pressed="${it.on}">${it.on ? check : ''}</button>
+    <div class="name"><b>${esc(it.p)}</b><small>${esc(it.d)}</small></div>
+    <span class="price${pr === null ? ' tbd' : ''}">${pr === null ? (emFalta(it.p) ? 'em falta' : 'a confirmar') : brl(pr * it.n)}${pr !== null && emFalta(it.p) ? '<small class="falta">em falta</small>' : ''}</span></div>`;
+  if (it.on && !it.cores) h += `<div class="qty"><button class="step" type="button" data-act="menos" data-k="${k}" aria-label="Diminuir">−</button><output>${it.n}</output><button class="step" type="button" data-act="mais" data-k="${k}" aria-label="Aumentar">+</button><span class="pede${dif ? ' dif' : ''}">${dif ? 'A lista pede ' + it.q : 'Igual à lista'}</span></div>`;
+  if (it.on && it.cores) {
+    h += `<div class="qty"><output>${it.n}</output><span class="pede${dif ? ' dif' : ''}">${dif ? 'A lista pede ' + it.q : 'Igual à lista'} · ajuste por cor</span></div><div class="colors">` +
+      CORES.map((c) => `<div class="color"><img src="img/${esc(D.softbook[c])}" alt="Caderno ${c.toLowerCase()}" loading="lazy"><span>${c}</span><div class="mini"><button type="button" data-act="cmenos" data-k="${k}" data-c="${c}" aria-label="Menos ${c}">−</button><b>${it.cores[c]}</b><button type="button" data-act="cmais" data-k="${k}" data-c="${c}" aria-label="Mais ${c}">+</button></div></div>`).join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function extraHTML(e, j) {
+  return `<div class="item"><div class="row"><img class="thumb" src="img/${esc(e.img)}" alt="">
+    <div class="name"><b>Caderno ${esc(e.linha)}</b><small>${esc(e.tipo)} · capa ${e.capa} · item extra</small></div><span class="price tbd">a confirmar</span></div>
+    <div class="qty" style="margin-left:66px"><button class="step" type="button" data-act="xmenos" data-k="${j}" aria-label="Diminuir">−</button><output>${e.n}</output><button class="step" type="button" data-act="xmais" data-k="${j}" aria-label="Aumentar">+</button><span class="pede dif">Fora da lista</span></div></div>`;
+}
+
+const TIPOS = [['1 Matéria', /^1 Mat/], ['10 Matérias', /^10 /], ['15 e 20 Matérias', /^(15|20) /], ['Costurado', /Costurado/], ['Pequenos e anotações', /^(1-4|2-4|Caderno de Anot)/], ['Soft Book liso', /Ofício|Desenho/]];
+function pickerHTML() {
+  const P = S.pick; if (!P.open) return '';
+  const t = P.tipo ?? 0;
+  const gs = D.grupos.map((g, i) => ({ ...g, i })).filter((g) => TIPOS[t][1].test(g.tipo) && g.capas.length);
+  let h = `<div class="picker" style="display:block"><h3>Adicionar caderno</h3><p class="note">Para outro filho, reserva ou outra matéria.</p>
+    <div class="chips">${TIPOS.map((x, i) => `<button class="chip${i === t ? ' on' : ''}" type="button" data-act="tipo" data-k="${i}">${x[0]}</button>`).join('')}</div>`;
+  if (P.grp === null) {
+    h += `<div class="groups">${gs.map((g) => `<button class="grp" type="button" data-act="grp" data-k="${g.i}"><img src="img/${esc(g.capas[0])}" alt="" loading="lazy"><b>${esc(g.linha)}</b><span>${g.capas.length} capas</span></button>`).join('')}</div>`;
+  } else {
+    const g = D.grupos[P.grp];
+    h += `<p style="margin:10px 0 0;font-weight:800">${esc(g.linha)} · ${esc(g.tipo)}</p><div class="caps">` +
+      g.capas.map((c, j) => `<button class="cap${j === P.cap ? ' on' : ''}" type="button" data-act="cap" data-k="${j}" aria-label="Capa ${j + 1}"><img src="img/${esc(c)}" alt="" loading="lazy"><small>Capa ${j + 1}</small></button>`).join('') +
+      g.miolo.map((c) => `<div class="cap"><img src="img/${esc(c)}" alt="Por dentro" loading="lazy"><small>Por dentro</small></div>`).join('') +
+      `</div><div class="pickfoot"><button class="btn" type="button" data-act="voltar">Outras linhas</button><button class="btn main" type="button" data-act="addcap">Adicionar capa ${P.cap + 1}</button></div><p class="note">Se a capa acabar, separamos a mais parecida. Imagens ilustrativas.</p>`;
+  }
+  return h + '<div class="pickfoot"><button class="btn" type="button" data-act="fechar">Fechar</button></div></div>';
+}
+
+function render() {
+  const its = S.itens; let h = '';
+  for (const c of CATS) {
+    const ks = its.map((x, k) => [x, k]).filter(([x]) => x.c === c); if (!ks.length) continue;
+    h += `<h2 class="cat">${c === 'Papel/EVA' ? 'Papéis e EVA' : c}</h2>` + ks.map(([x, k]) => itemHTML(x, k)).join('');
+  }
+  if (S.extras.length) h += '<h2 class="cat">Adicionados por você</h2>' + S.extras.map(extraHTML).join('');
+  h += `<button class="add" type="button" data-act="abrir">+ Adicionar outro caderno ao pedido</button>${pickerHTML()}`;
+  const fora = its.filter((x) => FORA.includes(x.c));
+  if (fora.length) h += `<div class="nao"><b>A lista também pede, mas não vendemos:</b> ${fora.map((x) => esc(x.q + ' ' + x.d)).join('; ')}.</div>`;
+  $('#list').innerHTML = h; totals();
+}
+
+function linhas() {
+  const out = [];
+  for (const x of S.itens) if (x.on && x.n > 0 && !FORA.includes(x.c)) {
+    out.push(x.cores ? `${x.n}x ${x.p} (${CORES.filter((c) => x.cores[c]).map((c) => x.cores[c] + ' ' + c.toLowerCase()).join(', ')})` : `${x.n}x ${x.p}`);
+  }
+  for (const e of S.extras) if (e.n > 0) out.push(`${e.n}x Caderno ${e.linha} ${e.tipo} capa ${e.capa} (extra)`);
+  return out;
+}
+function totals() {
+  let t = 0, tbd = 0, n = 0;
+  for (const x of S.itens) if (x.on && x.n > 0 && !FORA.includes(x.c)) { n++; const p = precoDe(x.p); if (p === null) tbd++; else t += p * x.n; }
+  for (const e of S.extras) if (e.n > 0) { n++; tbd++; }
+  $('#count').textContent = n + ' itens' + (tbd ? ' · ' + tbd + ' com preço a confirmar' : '');
+  $('#total').textContent = tbd && !t ? 'Orçamento' : brl(Math.round(t * 100) / 100);
+  const L = D.listas[cur];
+  const msg = `Olá! Quero o orçamento da lista do ${L.escola}, ${L.serie}:\n\n` + linhas().map((l) => '• ' + l).join('\n') + '\n\nAguardo a confirmação dos valores.';
+  $('#wa').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+  $('#wa').dataset.msg = msg;
+}
+
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (b) { ESCOLA = b.dataset.e; seriesHome(); $('.school').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+$('#series').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { location.hash = 'serie-' + b.dataset.i; } });
+$('#back').addEventListener('click', home);
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, k = +b.dataset.k, it = S.itens[k], P = S.pick;
+  if (a === 'tog') it.on = !it.on;
+  else if (a === 'menos') it.n = Math.max(0, it.n - 1);
+  else if (a === 'mais') it.n++;
+  else if (a === 'cmenos' || a === 'cmais') { const c = b.dataset.c; it.cores[c] = Math.max(0, it.cores[c] + (a === 'cmais' ? 1 : -1)); it.n = CORES.reduce((s, x) => s + it.cores[x], 0); }
+  else if (a === 'xmenos') { S.extras[k].n--; if (S.extras[k].n <= 0) S.extras.splice(k, 1); }
+  else if (a === 'xmais') S.extras[k].n++;
+  else if (a === 'abrir') { P.open = true; P.tipo = 0; P.grp = null; }
+  else if (a === 'fechar') P.open = false;
+  else if (a === 'tipo') { P.tipo = k; P.grp = null; }
+  else if (a === 'grp') { P.grp = k; P.cap = 0; }
+  else if (a === 'voltar') P.grp = null;
+  else if (a === 'cap') P.cap = k;
+  else if (a === 'addcap') { const g = D.grupos[P.grp]; S.extras.push({ linha: g.linha, tipo: g.tipo, capa: P.cap + 1, img: g.capas[P.cap], n: 1, codigo: g.codigo }); P.open = false; }
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#wa').dataset.msg); $('#toast').textContent = 'Pedido copiado. Cole na conversa com a loja.'; }
+  catch (err) { $('#toast').textContent = 'Não deu para copiar aqui. Use o botão do WhatsApp.'; }
+});
+function comprimir(file) {
+  return new Promise((ok, err) => {
+    if (file.type === 'application/pdf') { const r = new FileReader(); r.onload = () => ok({ mime: 'application/pdf', b64: String(r.result).split(',')[1] }); r.onerror = err; r.readAsDataURL(file); return; }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok({ mime: 'image/jpeg', b64: c.toDataURL('image/jpeg', 0.82).split(',')[1] });
+    };
+    im.onerror = () => err('Não consegui abrir essa imagem. Tente outra foto.');
+    im.src = url;
+  });
+}
+$('#envform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('#e_msg'), btn = $('#e_btn'), f = $('#e_arq').files[0];
+  const esc_ = $('#e_esc').value.trim(), ser = $('#e_ser').value.trim(), tel = $('#e_tel').value.trim();
+  msg.className = 'er';
+  if (!esc_ || !ser || !tel) { msg.textContent = 'Preencha escola, série e WhatsApp.'; return; }
+  if (!f) { msg.textContent = 'Escolha a foto ou o PDF da lista.'; return; }
+  if (f.size > 15 * 1024 * 1024) { msg.textContent = 'Arquivo muito grande. Tire uma foto mais leve.'; return; }
+  btn.disabled = true; msg.className = ''; msg.textContent = 'Enviando…';
+  try {
+    const a = await comprimir(f);
+    if (a.b64.length > 8 * 1024 * 1024) throw 'Arquivo muito grande (máximo 6 MB).';
+    await srv('enviarLista', esc_, ser, tel, f.name, a.mime, a.b64);
+    msg.className = 'ok'; msg.textContent = 'Recebemos sua lista! Vamos montar o orçamento e te chamar no WhatsApp.';
+    $('#envform').reset();
+  } catch (err) { msg.className = 'er'; msg.textContent = typeof err === 'string' ? err : 'Não foi possível enviar. Tente de novo ou mande pelo WhatsApp.'; }
+  btn.disabled = false;
+});
+function route() {
+  const m = /^#serie-(\d+)$/.exec(location.hash); if (m && D && D.listas[+m[1]]) open(+m[1]); else if (D) { home(); seriesHome(); }
+}
+window.addEventListener('hashchange', route);
+
+fetch('listas.json').then((r) => r.json()).then((d) => { D = d; seriesHome(); route(); carregarPrecos(); })
+  .catch(() => { $('#series').textContent = 'Não foi possível carregar as listas. Recarregue a página.'; });
+}
+</script>
+</body>
+</html>
