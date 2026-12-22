@@ -292,7 +292,7 @@ function render() {
 function linhas() {
   const out = [];
   for (const x of S.itens) if (x.on && x.n > 0 && !FORA.includes(x.c)) {
-    out.push(x.cores ? `${x.n}x ${x.p} (${CORES.filter((c) => x.cores[c]).map((c) => x.cores[c] + ' ' + c.toLowerCase()).join(', ')})` : `${x.n}x ${x.p}`);
+    out.push(x.cores ? `${x.n}x ${x.p} (${CORES.filter((c) => x.cores[c]).map((c) => x.cores[c] + ' ' + c.toLowerCase()).join(', ')})` : `${x.n}x ${x.p}${x.u ? ' (' + x.u + ')' : ''}`);
   }
   for (const e of S.extras) if (e.n > 0) out.push(`${e.n}x Caderno ${e.linha} ${e.tipo} capa ${e.capa} (extra)`);
   return out;
